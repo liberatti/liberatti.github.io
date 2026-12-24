@@ -51,6 +51,7 @@ export default defineConfig({
   },
 
   head: [
+    ['meta', { name: 'google-site-verification', content: 'LLhkyFmThhjOw4GsRmUomfeNg0bQkyuB3e0rt-XeME0' }],
     ['meta', { name: 'theme-color', content: '#3c8772' }],
     ['meta', { name: 'robots', content: 'index, follow' }],
     ['meta', { name: 'author', content: 'Gustavo Liberatti' }],
