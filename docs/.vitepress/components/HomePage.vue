@@ -1,13 +1,45 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useData } from 'vitepress'
 import { data as docker } from '../data/docker.data'
+
+const { lang } = useData()
+const isPt = computed(() => lang.value.startsWith('pt'))
+
+const copy = computed(() =>
+  isPt.value
+    ? {
+        projectsEyebrow: 'Open Source',
+        projectsTitle: 'Projetos em Destaque',
+        stackEyebrow: 'Ferramentas',
+        stackTitle: 'Tech Stack',
+        docsLabel: 'Documentação',
+        repoLabel: 'Repositório',
+        totalPullsTitle: (n: number) =>
+          `Total de ${n.toLocaleString('pt-BR')} pulls no Docker Hub`,
+        repoPullsTitle: (n: number) =>
+          `${n.toLocaleString('pt-BR')} pulls no Docker Hub`
+      }
+    : {
+        projectsEyebrow: 'Open Source',
+        projectsTitle: 'Featured Projects',
+        stackEyebrow: 'Tools',
+        stackTitle: 'Tech Stack',
+        docsLabel: 'Documentation',
+        repoLabel: 'Repository',
+        totalPullsTitle: (n: number) =>
+          `Total of ${n.toLocaleString('en-US')} pulls on Docker Hub`,
+        repoPullsTitle: (n: number) =>
+          `${n.toLocaleString('en-US')} pulls on Docker Hub`
+      }
+)
 
 interface ProjectMeta {
   name: string
   category: string
   description: string
   url: string
-  linkLabel: string
+  linkType: 'docs' | 'repo'
 }
 
 const projectMetas: ProjectMeta[] = [
@@ -17,7 +49,7 @@ const projectMetas: ProjectMeta[] = [
     description:
       'High-performance, secure API Gateway and Reverse Proxy powered by Nginx, OpenResty, and ModSecurity.',
     url: 'https://liberatti.github.io/nxguard',
-    linkLabel: 'Documentação'
+    linkType: 'docs'
   },
   {
     name: 'ipxa',
@@ -25,7 +57,7 @@ const projectMetas: ProjectMeta[] = [
     description:
       'IP reputation queries, GeoIP lookups, and Real-time Blackhole Lists (RBL) network intelligence monitoring.',
     url: 'https://liberatti.github.io/ipxa',
-    linkLabel: 'Documentação'
+    linkType: 'docs'
   },
   {
     name: 'mt5bridge',
@@ -33,7 +65,7 @@ const projectMetas: ProjectMeta[] = [
     description:
       'Headless Docker container designed to run MetaTrader 5 (MT5), exposing all official methods through a REST API.',
     url: 'https://github.com/liberatti/mt5bridge',
-    linkLabel: 'Repositório'
+    linkType: 'repo'
   },
   {
     name: 'linkon',
@@ -41,7 +73,7 @@ const projectMetas: ProjectMeta[] = [
     description:
       'Fast, secure public ingress and automated routing for WireGuard® endpoints.',
     url: 'https://github.com/liberatti/linkon',
-    linkLabel: 'Repositório'
+    linkType: 'repo'
   }
 ]
 
@@ -51,6 +83,8 @@ const projects = computed(() => {
     const stats = repoMap.get(meta.name)
     return {
       ...meta,
+      linkLabel:
+        meta.linkType === 'docs' ? copy.value.docsLabel : copy.value.repoLabel,
       pulls: stats?.pulls ?? 0,
       pullsFormatted: stats?.pullsFormatted ?? '0',
       dockerHubUrl: stats?.dockerHubUrl ?? `https://hub.docker.com/r/liberatti/${meta.name}`,
@@ -171,7 +205,7 @@ const stackGroups = [
             href="https://hub.docker.com/u/liberatti"
             target="_blank"
             rel="noreferrer"
-            :title="`Total de ${docker.totalPulls.toLocaleString('pt-BR')} pulls no Docker Hub`"
+            :title="copy.totalPullsTitle(docker.totalPulls)"
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M13.98 11.08h2.12v-1.9h-2.12v1.9zm-2.55 0h2.12v-1.9h-2.12v1.9zm-2.55 0H11v-1.9H8.88v1.9zm-2.55 0h2.12v-1.9H6.33v1.9zm5.1-2.32h2.12v-1.9h-2.12v1.9zm-2.55 0H11v-1.9H8.88v1.9zm-2.55 0h2.12v-1.9H6.33v1.9zm5.1-2.33h2.12V4.52h-2.12v1.91zm10.45 4.86c-.5-.34-1.66-.46-2.55-.29-.11-.81-.57-1.52-1.4-2.14l-.48-.32-.32.48c-.41.63-.61 1.54-.55 2.43.03.32.12.88.42 1.38-.58.32-1.53.45-2.25.44H2.15l-.06.34c-.16 1.07-.03 2.15.38 3.13.48 1.15 1.21 2 2.17 2.55 1.09.62 2.45.95 3.92.95 1.19 0 2.4-.15 3.55-.47a10.4 10.4 0 0 0 3.31-1.58 9.2 9.2 0 0 0 2.66-2.96c.35-.6.63-1.26.86-1.96h.27c1.08 0 1.97-.36 2.58-1.03.3-.32.51-.71.63-1.13l.09-.33-.71-.39z" />
@@ -197,8 +231,8 @@ const stackGroups = [
     <section class="section">
       <div class="section-header">
         <div>
-          <span class="section-eyebrow">Open Source</span>
-          <h2 class="section-title">Projetos em Destaque</h2>
+          <span class="section-eyebrow">{{ copy.projectsEyebrow }}</span>
+          <h2 class="section-title">{{ copy.projectsTitle }}</h2>
         </div>
       </div>
 
@@ -217,7 +251,7 @@ const stackGroups = [
               :href="project.dockerHubUrl"
               target="_blank"
               rel="noreferrer"
-              :title="`${project.pulls.toLocaleString('pt-BR')} pulls no Docker Hub`"
+              :title="copy.repoPullsTitle(project.pulls)"
             >
               <img :src="project.badgeUrl" :alt="`${project.name} Docker Pulls`" />
             </a>
@@ -240,8 +274,8 @@ const stackGroups = [
     <section class="section">
       <div class="section-header">
         <div>
-          <span class="section-eyebrow">Ferramentas</span>
-          <h2 class="section-title">Tech Stack</h2>
+          <span class="section-eyebrow">{{ copy.stackEyebrow }}</span>
+          <h2 class="section-title">{{ copy.stackTitle }}</h2>
         </div>
       </div>
 

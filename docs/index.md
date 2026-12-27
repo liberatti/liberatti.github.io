@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Início
-description: Gustavo Liberatti — IT Infrastructure & DevOps Specialist. Portfólio de projetos open-source, ferramentas de engenharia e automação no GitHub e Docker Hub.
+title: Home
+description: Gustavo Liberatti — IT Infrastructure & DevOps Specialist. Open-source projects, engineering tools, and automation on GitHub and Docker Hub.
 ---
 
 <script setup>

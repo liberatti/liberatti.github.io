@@ -1,6 +1,6 @@
 ---
-title: Sobre
-description: Sobre Gustavo Liberatti — IT Infrastructure & DevOps Specialist, Core Expertise, Tech Stack e projetos open-source.
+title: About
+description: About Gustavo Liberatti — IT Infrastructure & DevOps Specialist, Core Expertise, Tech Stack, and open-source projects.
 ---
 
 <script setup>
@@ -23,7 +23,7 @@ import { data as docker } from './.vitepress/data/docker.data'
   <a href="https://github.com/sponsors/liberatti" target="_blank" rel="noreferrer">
     <img src="https://img.shields.io/badge/Sponsor-♥-ea4aaa?style=flat-square&logo=github" alt="Sponsor" />
   </a>
-  <a href="https://hub.docker.com/u/liberatti" target="_blank" rel="noreferrer" :title="`Total de ${docker.totalPulls.toLocaleString('pt-BR')} pulls no Docker Hub`">
+  <a href="https://hub.docker.com/u/liberatti" target="_blank" rel="noreferrer" :title="`Total of ${docker.totalPulls.toLocaleString('en-US')} pulls on Docker Hub`">
     <img :src="docker.totalBadgeUrl" :alt="`Docker Pulls: ${docker.totalPullsFormatted}`" />
   </a>
 </div>
@@ -68,12 +68,12 @@ import { data as docker } from './.vitepress/data/docker.data'
 
 ---
 
-## Documentos Legais
+## Legal Documents
 
-Para atender aos requisitos de publicação na Chrome Web Store e de outros serviços, os documentos genéricos estão disponíveis em:
+To meet publishing requirements for the Chrome Web Store and other platforms, general legal documents are available at:
 
-- [Política de Privacidade](/privacy)
-- [Termos de Uso](/terms)
+- [Privacy Policy](/privacy)
+- [Terms of Use](/terms)
 
 <style scoped>
 .badge-row {
