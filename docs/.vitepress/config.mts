@@ -47,7 +47,8 @@ export default defineConfig({
     transformItems: (items) => [
       ...items,
       { url: 'nxguard/', changefreq: 'weekly', priority: 0.8 },
-      { url: 'ipxa/', changefreq: 'weekly', priority: 0.8 }
+      { url: 'ipxa/', changefreq: 'weekly', priority: 0.8 },
+      { url: 'linkon/', changefreq: 'weekly', priority: 0.8 }
     ]
   },
 

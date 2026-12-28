@@ -72,8 +72,8 @@ const projectMetas: ProjectMeta[] = [
     category: 'WireGuard Ingress',
     description:
       'Fast, secure public ingress and automated routing for WireGuard® endpoints.',
-    url: 'https://github.com/liberatti/linkon',
-    linkType: 'repo'
+    url: 'https://liberatti.github.io/linkon/',
+    linkType: 'docs'
   }
 ]
 
